@@ -1,0 +1,120 @@
+{% extends 'library/nav.html' %}
+<!-- {% load static %} -->
+
+{% block content %}
+
+<!-- <style>
+.register-bg {
+  min-height: 100%;
+  padding: 40px 0;
+  background:
+    linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)),
+    url("{% static 'images/dashboard.avif' %}") no-repeat center center;
+  background-size: cover;
+}
+.register-card {
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: 16px;
+  padding: 30px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+}
+
+.table {
+  background: rgba(255,255,255,0.95);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.table thead {
+  background: #0d6efd;
+  color: #fff;
+}
+
+.table th,
+.table td {
+  vertical-align: middle;
+  text-align: center;
+}
+
+/* ===== Buttons ===== */
+.back-btn {
+  background: rgba(255,255,255,0.85);
+  border-radius: 8px;
+}
+
+.btn-warning {
+  color: #000;
+}
+
+/* ===== Heading ===== */
+.page-title {
+  color: #fff;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+</style> -->
+
+<div class="register-bg">
+  <div class="container">
+
+    <!-- Go Back Button -->
+    <div class="d-flex justify-content-end mb-3">
+      <a href="{% url 'dashboard' %}" class="btn btn-secondary back-btn">
+        ← Go Back
+      </a>
+    </div>
+
+    <!-- Card -->
+    <div class="register-card">
+
+      <h2 class="page-title">Registered Users</h2>
+
+      <table class="table table-bordered table-striped">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Age</th>
+            <th>Email</th>
+            <th>Location</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          {% for i in data %}
+          <tr>
+            <td>{{ i.id }}</td>
+            <td>{{ i.name }}</td>
+            <td>{{ i.age }}</td>
+            <td>{{ i.email }}</td>
+            <td>{{ i.location }}</td>
+            <td>
+              <a href="{% url 'register_update' i.id %}"
+                 class="btn btn-warning btn-sm">
+                Edit
+              </a>
+
+              <a href="{% url 'register_delete' i.id %}"
+                 class="btn btn-danger btn-sm"
+                 onclick="return confirm('Are you sure you want to delete?')">
+                Delete
+              </a>
+            </td>
+          </tr>
+          {% empty %}
+          <tr>
+            <td colspan="6">No data found</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+
+    </div>
+
+  </div>
+</div>
+
+{% endblock %}

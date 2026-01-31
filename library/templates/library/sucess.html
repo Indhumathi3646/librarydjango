@@ -1,0 +1,9 @@
+{% extends 'library/nav.html' %}
+
+{% block content %}
+<div style="text-align:center; padding:60px;">
+  <h2>🎉 Order Placed Successfully!</h2>
+  <p>Thank you for your purchase.</p>
+  <a href="{% url 'cart' %}">Continue Shopping</a>
+</div>
+{% endblock %}

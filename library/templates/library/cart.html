@@ -1,0 +1,50 @@
+{% extends 'library/nav.html' %}
+{% load static %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'library/css/arrival.css' %}">
+
+<div class="cart">
+<section class="arrival-section">
+  <div class="container">
+
+    <!-- HEADER -->
+    <div class="arrival-header">
+      <div>
+        <h2>New Arrivals</h2>
+        <p>Explore our latest products</p>
+      </div>
+    </div>
+
+    <!-- PRODUCTS -->
+    <div class="arrival-wrapper">
+
+      {% for product in products %}
+      <div class="arrival-card">
+        <div class="arrival-icon">
+          <img src="{% static product.image %}" alt="{{ product.name }}">
+        </div>
+
+        <div class="arrival-body">
+          <div class="title-price">
+            <h4>{{ product.name }}</h4>
+            <span>$ {{ product.price }}</span>
+          </div>
+
+          <p>{{ product.desc }}</p>
+
+          <div class="arrival-buttons">
+            <a href="{% url 'checkout' %}" class="btn-buy">Buy Now</a>
+            <a href="#" class="btn-cart">Add to Cart</a>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+
+    </div>
+
+  </div>
+</section>
+</div>
+
+{% endblock %}

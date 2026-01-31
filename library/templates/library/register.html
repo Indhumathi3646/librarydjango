@@ -1,0 +1,34 @@
+{% extends 'library/nav.html' %}
+{% load static %}
+
+{% block content %}
+<div class="register">
+<div class="register-container">
+    <h2>Register</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <input type="text" name="name" placeholder="Name"
+       value="{{ user.name|default:'' }}" required>
+
+<input type="number" name="age" placeholder="Age"
+       value="{{ user.age|default:'' }}" required>
+
+<input type="email" name="email" placeholder="Email"
+       value="{{ user.email|default:'' }}" required>
+
+<input type="password" name="password" placeholder="Password"
+       value="{{ user.password|default:'' }}" required>
+
+<input type="text" name="location" placeholder="Location"
+       value="{{ user.location|default:'' }}" required>
+
+
+        <div class="buttons">
+            <button type="submit">Submit</button>
+        </div>
+    </form>
+</div>
+</div>
+{% endblock %}

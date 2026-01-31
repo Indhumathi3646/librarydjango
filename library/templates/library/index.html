@@ -1,0 +1,48 @@
+
+{% extends 'library/nav.html' %}
+{% load static %}
+{% block content %}
+  <div class="index">
+  <section class="hero-section">
+  <div class="container">
+    <div class="row align-items-center">
+
+      <!-- LEFT CONTENT -->
+      <div class="col-md-6">
+        <span class="badge hero-badge mb-3">
+          Analysis. Research. Problem Solving.
+        </span>
+
+        <h1 class="hero-title">
+          Find yourself in a <br>
+          <span>Great Book</span>
+        </h1>
+
+        <p class="hero-text">
+          Lorem ipsum dolor sit amet consectetur adipisicing elit.
+          Fusce dapibus risus velit, ut pretium.
+        </p>
+
+        <div class="hero-buttons">
+          <a href="{% url 'register' %}" class="btn btn-primary btn-lg">
+            Get Started →
+          </a>
+          <a href="#" class="btn btn-outline-dark btn-lg ms-3">
+            Learn more
+          </a>
+        </div>
+      </div>
+
+      <!-- RIGHT IMAGE -->
+      <div class="col-md-6 text-center">
+        <img src="{% static 'library/img/blubbook.png' %}"
+             class="img-fluid hero-img"
+             alt="Books">
+      </div>
+
+    </div>
+  </div>
+</section>
+</div>
+
+{% endblock %}
